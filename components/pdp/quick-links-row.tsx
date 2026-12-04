@@ -54,20 +54,20 @@ function PdpReturnsGlanceBody() {
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">14-day</span> change-of-mind returns for unworn pieces in original packaging with proof of purchase; return postage is yours unless the item is faulty.
+            <span className="font-medium text-charcoal">14-day</span> change-of-mind returns for eligible unworn pieces in original packaging with proof of purchase; return postage is yours unless the item is faulty.
           </span>
         </li>
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">Cannot return:</span> earrings (hygiene), custom or engraved pieces, and sale items (final sale).
+            <span className="font-medium text-charcoal">Excluded from change-of-mind returns:</span> earrings, all made-to-order rings (including unengraved solid-gold rings), custom or engraved pieces, and sale items.
           </span>
         </li>
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">Faulty or damaged:</span> contact us within{' '}
-            <span className="font-medium text-charcoal">48 hours</span> with photos so we can sort a replacement or refund.
+            <span className="font-medium text-charcoal">Arrived damaged:</span> please contact us within{' '}
+            <span className="font-medium text-charcoal">48 hours</span> with photos so we can help promptly. This reporting request and our change-of-mind exclusions do not limit your rights under the Consumer Guarantees Act.
           </span>
         </li>
         <li className="flex gap-2.5">
@@ -102,53 +102,67 @@ function PdpReturnsGlanceBody() {
 }
 
 /** Materials & care summary inside expandable row on the PDP. */
-function PdpMaterialsCareGlanceBody() {
+function PdpMaterialsCareGlanceBody({ isMoissaniteRing }: { isMoissaniteRing: boolean }) {
   return (
     <>
       <ul className="list-none space-y-2.5 text-sm leading-relaxed text-charcoal/70">
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">Wear:</span> last on, first off (after perfume and makeup); remove before exercise, swimming, showering, or humid heat. Sweat and chlorine dull pearls and tarnish silver.
+            <span className="font-medium text-charcoal">Wear:</span>{' '}
+            {isMoissaniteRing
+              ? 'Remove your ring before exercise, swimming, showering or using household cleaners. Keep it away from harsh chemicals to protect its metal, finish and setting.'
+              : 'last on, first off (after perfume and makeup); remove before exercise, swimming, showering, or humid heat. Sweat and chlorine dull pearls and tarnish silver.'}
           </span>
         </li>
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
             <span className="font-medium text-charcoal">Clean:</span> lukewarm water with a drop of mild soap and a soft cloth; rinse lightly and pat dry.{' '}
-            <span className="font-medium text-charcoal">Never</span> use ultrasonic or steam cleaners on pearls.
+            {!isMoissaniteRing && <><span className="font-medium text-charcoal">Never</span> use ultrasonic or steam cleaners on pearls.</>}
           </span>
         </li>
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">Rhodium-plated silver:</span> polish only with a non-abrasive jewellery cloth; skip dips and abrasive cleaners so plating stays intact.
+            <span className="font-medium text-charcoal">{isMoissaniteRing ? 'Metal & finish:' : 'Rhodium-plated silver:'}</span>{' '}
+            {isMoissaniteRing
+              ? 'Use a soft, non-abrasive cloth suitable for the finish listed on your ring. Avoid silver dips and abrasive cleaners on plated jewellery.'
+              : 'polish only with a non-abrasive jewellery cloth; skip dips and abrasive cleaners so plating stays intact.'}
           </span>
         </li>
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">Store:</span> pouches or lined compartments so pieces do not scratch; keep pearls away from airtight plastic and harder jewellery.
+            <span className="font-medium text-charcoal">Store:</span>{' '}
+            {isMoissaniteRing
+              ? 'Keep your ring in its own pouch or lined compartment so it does not scratch against other jewellery.'
+              : 'pouches or lined compartments so pieces do not scratch; keep pearls away from airtight plastic and harder jewellery.'}
           </span>
         </li>
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            New to these stones? Our{' '}
+            {isMoissaniteRing ? 'Learn more about your stone in our ' : 'New to these stones? Our '}
             <Link
               href="/moissanite-guide"
               className="text-burgundy underline underline-offset-4 transition-colors hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               moissanite guide
-            </Link>{' '}
-            and{' '}
-            <Link
-              href="/pearl-guide"
-              className="text-burgundy underline underline-offset-4 transition-colors hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
-            >
-              pearl guide
-            </Link>{' '}
-            explain everything before you buy.
+            </Link>
+            {!isMoissaniteRing && (
+              <>
+                {' '}and{' '}
+                <Link
+                  href="/pearl-guide"
+                  className="text-burgundy underline underline-offset-4 transition-colors hover:text-charcoal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-burgundy/40 focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+                >
+                  pearl guide
+                </Link>{' '}
+                explain everything before you buy.
+              </>
+            )}
+            {isMoissaniteRing && '.'}
           </span>
         </li>
       </ul>
@@ -177,7 +191,7 @@ function PdpWarrantyGlanceBody() {
         <li className="flex gap-2.5">
           <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-burgundy/45" aria-hidden />
           <span>
-            <span className="font-medium text-charcoal">Sterling silver:</span>{' '}
+            <span className="font-medium text-charcoal">Sterling silver and solid gold:</span>{' '}
             <span className="font-medium text-charcoal">6 months</span> from the date of purchase.
           </span>
         </li>
@@ -206,7 +220,7 @@ function PdpWarrantyGlanceBody() {
   );
 }
 
-export function PdpQuickLinksRow() {
+export function PdpQuickLinksRow({ isMoissaniteRing = false }: { isMoissaniteRing?: boolean }) {
   return (
     <section
       id="pdp-help-links"
@@ -250,7 +264,7 @@ export function PdpQuickLinksRow() {
                 <PdpFaqDisclosureChevron />
               </summary>
               <div className={PDP_FAQ_DISCLOSURE_PANEL_CLASSNAME}>
-                <PdpMaterialsCareGlanceBody />
+                <PdpMaterialsCareGlanceBody isMoissaniteRing={isMoissaniteRing} />
               </div>
             </details>
           </li>

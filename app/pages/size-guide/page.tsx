@@ -45,7 +45,8 @@ export default function SizeGuidePage() {
           <div>
             <p className="mb-4 text-charcoal/70">
               Each Miozuki ring is made just for you, so we recommend ordering our ring sizer first to
-              ensure the perfect fit. Please allow approximately 3-5 weeks lead time.
+              help you choose your size. Made-to-order rings take approximately 3–5 weeks to
+              receive in New Zealand, including production and delivery.
             </p>
             <ul className="list-disc space-y-2 pl-5 text-charcoal/70">
               <li>Measure your ring size at home: easy and accurate.</li>
@@ -54,12 +55,7 @@ export default function SizeGuidePage() {
                 <strong className="text-charcoal font-medium">
                   custom and made-to-order rings
                 </strong>{' '}
-                are final sale and{' '}
-                <strong className="text-charcoal font-medium">non-refundable</strong>. We{' '}
-                <strong className="text-charcoal font-medium">
-                  cannot accept returns or exchanges
-                </strong>{' '}
-                once the item has gone into production.
+                are final sale for change-of-mind returns, including unengraved solid-gold rings.
               </li>
               <li>
                 Solid gold rings include one free resize. Resizing is not offered for other rings;
@@ -67,7 +63,8 @@ export default function SizeGuidePage() {
               </li>
             </ul>
             <p className="mt-3 text-charcoal/70">
-              Please choose your size and ring carefully before purchasing.
+              Please choose your size and ring carefully before purchasing. Your rights for
+              faulty or misdescribed goods under the Consumer Guarantees Act are unaffected.
             </p>
           </div>
         </div>

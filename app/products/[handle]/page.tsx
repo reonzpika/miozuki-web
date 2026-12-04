@@ -375,7 +375,13 @@ export default async function ProductPage({
       </div>
 
       <div className="mt-12 space-y-10">
-        <PdpQuickLinksRow />
+        <PdpQuickLinksRow
+          isMoissaniteRing={
+            /\brings?\b/i.test(product.title) &&
+            /\bmoissanite\b/i.test(product.title) &&
+            !/\bpearls?\b/i.test(product.title)
+          }
+        />
 
         <PdpCustomEnquiry />
 

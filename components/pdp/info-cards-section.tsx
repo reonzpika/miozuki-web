@@ -179,7 +179,7 @@ export function PdpInfoCardsSection({
           }
           title="What's included"
           richTextJson={whatsIncludedRichText}
-          body="Gift-ready packaging and optional complimentary initials engraving on eligible rings."
+          body="Gift-ready packaging."
         />
         <div className="flex justify-start pt-1">
           <PdpShare shareUrl={shareUrl} productTitle={productTitle} />

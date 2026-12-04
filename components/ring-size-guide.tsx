@@ -58,27 +58,31 @@ export default function RingSizeGuide() {
               >
                 ring sizer
               </Link>{' '}
-              first to ensure the perfect fit. Please allow approximately 4 to 6
-              weeks lead time.
+              first to help you choose your size. Made-to-order rings take approximately
+              3–5 weeks to receive in New Zealand, including production and delivery.
             </p>
 
             <ul className="text-sm text-charcoal/70 space-y-1.5 mb-6 leading-relaxed list-disc pl-4">
               <li>Measure your ring size at home: easy and accurate.</li>
-              <li>Complimentary engraving once your size is confirmed.</li>
               <li>
                 Ring sizer + shipping cost is fully credited toward your ring
                 purchase.
               </li>
               <li>Credit applies to rings only.</li>
               <li>
-                All made-to-order rings are final sale (no returns or exchanges,
-                engraved or not).
+                All made-to-order rings are final sale for change-of-mind returns,
+                including unengraved solid-gold rings.
               </li>
               <li>
-                We don&apos;t offer resizing; each ring is crafted to your
-                selected size.
+                Solid-gold rings include one free resize. Resizing is not offered
+                for other rings; each ring is crafted to your selected size.
               </li>
             </ul>
+
+            <p className="mb-6 text-sm leading-relaxed text-charcoal/70">
+              Your rights for faulty or misdescribed goods under the Consumer Guarantees
+              Act are unaffected.
+            </p>
 
             <div className="border-t border-charcoal/8 pt-6 mb-6">
               <h4 className="font-serif text-xl text-charcoal mb-1">

@@ -48,11 +48,15 @@ export default function ReturnsRefundsPolicyPage() {
 
         <div>
           <h2 className="font-serif text-xl text-charcoal mb-4">Non-Returnable Items</h2>
-          <p className="mb-3">The following items cannot be returned or refunded:</p>
+          <p className="mb-3">The following items are excluded from change-of-mind returns:</p>
           <ul className="list-disc pl-5 space-y-2">
             <li>
               <strong className="text-charcoal font-medium">Earrings</strong>, for hygiene reasons,
               all earring sales are final
+            </li>
+            <li>
+              <strong className="text-charcoal font-medium">Made-to-order rings</strong>, including
+              unengraved solid-gold rings, are final sale for change of mind
             </li>
             <li>
               <strong className="text-charcoal font-medium">Custom or engraved pieces</strong>, items
@@ -72,9 +76,11 @@ export default function ReturnsRefundsPolicyPage() {
         <div>
           <h2 className="font-serif text-xl text-charcoal mb-4">Faulty or Damaged Items</h2>
           <p>
-            If your item arrives faulty or damaged, please contact us within{' '}
-            <strong className="text-charcoal font-medium">3 days</strong> of delivery with photos
-            of the damage. We will arrange a replacement or refund at no cost to you. This is separate
+            If your item arrives damaged, please contact us within{' '}
+            <strong className="text-charcoal font-medium">48 hours</strong> of delivery with photos
+            of the damage so we can help promptly. We will arrange a replacement or refund at
+            no cost to you. This reporting request does not limit your rights under the Consumer
+            Guarantees Act. This is separate
             from our standard warranty cover, please see our{' '}
             <Link href="/pages/warranty-cover" className="text-burgundy underline underline-offset-2 hover:text-burgundy/70 transition-colors">
               Warranty Cover
@@ -82,6 +88,11 @@ export default function ReturnsRefundsPolicyPage() {
             page for manufacturing defect claims.
           </p>
         </div>
+
+        <p>
+          Your rights for faulty or misdescribed goods under the Consumer Guarantees Act are
+          unaffected by our change-of-mind exclusions or the 48-hour damage-reporting request.
+        </p>
 
         <div>
           <h2 className="font-serif text-xl text-charcoal mb-4">How to Submit a Return Request</h2>

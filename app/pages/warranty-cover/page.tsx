@@ -30,7 +30,12 @@ export default function WarrantyCoverPage() {
           <h2 className="font-serif text-xl text-charcoal mb-4">Warranty Period</h2>
           <p className="bg-charcoal/4 px-5 py-4 text-charcoal/70">
             <strong className="text-charcoal font-medium">6 months</strong> for all sterling
-            silver products, from the date of purchase.
+            silver and solid gold products, from the date of purchase.
+          </p>
+          <p className="mt-4">
+            Our craftsmanship warranty is in addition to your rights under the Consumer
+            Guarantees Act. Those rights are not limited by the six-month warranty period
+            or the exclusions below.
           </p>
         </div>
 

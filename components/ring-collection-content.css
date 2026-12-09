@@ -1,0 +1,333 @@
+.ring-collection-content{--cream:#f5f0e9;--burgundy:#7b1e22;--charcoal:#1f1f1f;--gold:#c8a46a;--muted:#4b4b4b;--surface:#fffcf8;--border:rgb(31 31 31 / .12)}
+.ring-collection-content *{box-sizing:border-box}
+.ring-collection-content{scroll-behavior:smooth;scroll-padding-top:68px}
+.ring-collection-content{margin:0;background:var(--cream);color:var(--charcoal);font:400 15px/1.65 "DM Sans",sans-serif}
+.ring-collection-content a{color:inherit;text-decoration:none}
+.ring-collection-content a:hover{text-decoration:underline;text-underline-offset:5px}
+.ring-collection-content button,.ring-collection-content select{font:inherit;color:inherit}
+.ring-collection-content button,.ring-collection-content a,.ring-collection-content summary,.ring-collection-content select{-webkit-tap-highlight-color:transparent}
+.ring-collection-content button,.ring-collection-content summary{cursor:pointer}
+.ring-collection-content button:focus-visible,.ring-collection-content a:focus-visible,.ring-collection-content summary:focus-visible,.ring-collection-content select:focus-visible{outline:2px solid var(--burgundy);outline-offset:4px}
+.ring-collection-content h1,.ring-collection-content h2,.ring-collection-content h3,.ring-collection-content p{margin:0}
+.ring-collection-content h1,.ring-collection-content h2,.ring-collection-content h3{font-weight:400}
+.ring-collection-content h1,.ring-collection-content h2,.ring-collection-content .serif{font-family:"Playfair Display",Georgia,serif}
+.ring-collection-content h1{font-size:48px;line-height:1.2}
+.ring-collection-content h2{font-size:34px;line-height:1.25}
+.ring-collection-content h3{font-size:18px;line-height:1.35}
+.ring-collection-content p{color:var(--muted)}
+.ring-collection-content small,.ring-collection-content .small{font-size:12px}
+.ring-collection-content .kicker{display:block;text-transform:uppercase;letter-spacing:.15em;font-size:11px;color:var(--burgundy);margin-bottom:12px}
+.ring-collection-content .wrap{max-width:1280px;margin:auto;padding:0 42px}
+.ring-collection-content .reviewbar{position:sticky;top:0;z-index:20;background:var(--charcoal);color:var(--cream);padding:10px 22px;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:12px}
+.ring-collection-content .reviewbar button{color:var(--cream);background:none;border:1px solid rgb(255 252 248 / .4);padding:5px 13px;border-radius:3px;font-size:12px}
+.ring-collection-content .notice{font-size:11px;text-align:center;padding:9px 18px;letter-spacing:.04em;border-bottom:1px solid var(--border)}
+.ring-collection-content .sitehead{background:var(--burgundy);color:var(--cream)}
+.ring-collection-content .nav{min-height:84px;display:flex;align-items:center;gap:44px}
+.ring-collection-content .logo{width:100px;height:66px;object-fit:contain}
+.ring-collection-content .navlinks{display:flex;gap:26px;flex:1;align-items:center;justify-content:center;font-size:11px;letter-spacing:.08em}
+.ring-collection-content .navlinks .active{border-bottom:1px solid var(--cream);padding-bottom:5px}
+.ring-collection-content .navcontact{font-size:11px}
+.ring-collection-content .hero{text-align:center;padding:45px 24px 25px;max-width:930px;margin:auto}
+.ring-collection-content .hero p{max-width:790px;margin:20px auto 0;line-height:1.8}
+.ring-collection-content .jumplinks{display:flex;justify-content:center;gap:28px;flex-wrap:wrap;font-size:12px;padding:4px 20px 27px}
+.ring-collection-content .jumplinks a{color:var(--burgundy)}
+.ring-collection-content .trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);text-align:center;font-size:12px}
+.ring-collection-content .trust span{display:block;font-size:11px;color:var(--muted)}
+.ring-collection-content .catalogue{padding:32px 0 55px}
+.ring-collection-content .catalogue-top{display:flex;align-items:center;justify-content:space-between;gap:22px;margin-bottom:24px}
+.ring-collection-content .filters{display:flex;flex-wrap:wrap;gap:7px}
+.ring-collection-content .filters button{border:1px solid var(--border);padding:8px 16px;background:transparent;border-radius:3px;font-size:12px}
+.ring-collection-content .filters button[aria-pressed=true]{background:var(--burgundy);color:var(--cream);border-color:var(--burgundy)}
+.ring-collection-content .sort{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.ring-collection-content .sort select{padding:8px 10px;border:1px solid var(--border);background:var(--surface);font-size:12px}
+.ring-collection-content .count{font-size:12px;color:var(--muted);min-width:68px}
+.ring-collection-content .products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 22px}
+.ring-collection-content .product{min-width:0}
+.ring-collection-content .product[hidden]{display:none}
+.ring-collection-content .product-photo{position:relative;aspect-ratio:1;background:white;overflow:hidden;border:1px solid var(--border)}
+.ring-collection-content .product-photo img{width:100%;height:100%;object-fit:contain;transition:transform .3s}
+.ring-collection-content .product:hover .product-photo img{transform:scale(1.025)}
+.ring-collection-content .badge{position:absolute;top:12px;left:12px;font-size:9px;letter-spacing:.08em;text-transform:uppercase;background:var(--surface);padding:4px 7px;border:1px solid var(--border)}
+.ring-collection-content .product h3{font-family:"DM Sans",sans-serif;font-size:14px;margin-top:14px;line-height:1.5}
+.ring-collection-content .product .price{font-size:13px;margin-top:7px;color:var(--charcoal)}
+.ring-collection-content .product .product-review{font-size:11px;color:var(--burgundy);margin-top:6px}
+.ring-collection-content .load-row{text-align:center;margin-top:32px}
+.ring-collection-content .btn{display:inline-block;padding:12px 25px;border:1px solid var(--burgundy);background:transparent;border-radius:3px;color:var(--burgundy);font-size:12px;letter-spacing:.03em}
+.ring-collection-content .btn:hover{text-decoration:none;background:var(--surface)}
+.ring-collection-content .btn.primary{background:var(--burgundy);color:var(--cream)}
+.ring-collection-content .btn.primary:hover{filter:brightness(.95)}
+.ring-collection-content .sizer-strip{margin-top:28px;display:flex;gap:16px;justify-content:center;align-items:center;font-size:12px}
+.ring-collection-content .section{padding:64px 0;border-top:1px solid var(--border)}
+.ring-collection-content .section-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:30px}
+.ring-collection-content .section-intro>div{max-width:680px}
+.ring-collection-content .section-intro p{margin-top:14px;max-width:660px}
+.ring-collection-content .section-intro>a{white-space:nowrap;color:var(--burgundy);font-size:12px}
+.ring-collection-content .comparison{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ring-collection-content .compare-card{background:var(--surface);border:1px solid var(--border);padding:22px}
+.ring-collection-content .compare-card img{width:100%;height:205px;object-fit:contain;background:white;mix-blend-mode:multiply}
+.ring-collection-content .compare-card h3{font-family:"Playfair Display",Georgia,serif;font-size:24px;margin:18px 0 9px}
+.ring-collection-content .compare-card p{font-size:13px;min-height:65px}
+.ring-collection-content .specs{margin:20px 0;font-size:12px}
+.ring-collection-content .specs div{display:flex;gap:20px;justify-content:space-between;border-bottom:1px solid var(--border);padding:9px 0}
+.ring-collection-content .specs dt{color:var(--muted)}
+.ring-collection-content .specs dd{margin:0;text-align:right;color:var(--charcoal)}
+.ring-collection-content .textlink{font-size:12px;color:var(--burgundy);text-decoration:underline;text-underline-offset:4px}
+.ring-collection-content .accent-note{margin-top:22px;font-size:13px;padding:18px 23px;border-left:2px solid var(--gold);background:var(--surface)}
+.ring-collection-content .benefits{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.ring-collection-content .benefit-num{font:400 25px "Playfair Display",serif;color:var(--burgundy);margin-bottom:15px}
+.ring-collection-content .benefits h3{font-size:16px;margin-bottom:9px}
+.ring-collection-content .benefits p{font-size:13px}
+.ring-collection-content .benefits a{display:inline-block;margin-top:12px}
+.ring-collection-content .reviews-section{background:var(--surface)}
+.ring-collection-content .reviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.ring-collection-content .review{border-top:2px solid var(--gold);padding-top:22px}
+.ring-collection-content .stars{color:var(--burgundy);letter-spacing:.15em;font-size:13px}
+.ring-collection-content .review blockquote{font-family:"Playfair Display",Georgia,serif;font-size:21px;line-height:1.6;margin:20px 0}
+.ring-collection-content .review .person{color:var(--charcoal);font-size:12px}
+.ring-collection-content .review .date{color:var(--muted);font-size:11px;display:block}
+.ring-collection-content .review a{display:flex;align-items:center;gap:12px;font-size:12px;margin-top:22px;color:var(--burgundy)}
+.ring-collection-content .review a img{width:46px;height:46px;object-fit:contain;background:white}
+.ring-collection-content .education{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.ring-collection-content .education a{padding:25px 0 0;border-top:1px solid var(--burgundy)}
+.ring-collection-content .education .guide-type{color:var(--burgundy);font-size:11px;display:block;margin-bottom:14px}
+.ring-collection-content .education h3{font:400 23px/1.3 "Playfair Display",serif;margin-bottom:12px}
+.ring-collection-content .education p{font-size:13px}
+.ring-collection-content .education .read{font-size:12px;color:var(--burgundy);display:block;margin-top:18px}
+.ring-collection-content .faq-layout{display:grid;grid-template-columns:1fr 1.8fr;gap:70px}
+.ring-collection-content .faq-heading p{margin-top:18px;font-size:14px}
+.ring-collection-content .faq-heading>a{margin-top:22px}
+.ring-collection-content .faqs details{border-bottom:1px solid var(--border)}
+.ring-collection-content .faqs details:first-child{border-top:1px solid var(--border)}
+.ring-collection-content .faqs summary{list-style:none;display:flex;justify-content:space-between;gap:20px;padding:20px 0;font-size:14px}
+.ring-collection-content .faqs summary::-webkit-details-marker{display:none}
+.ring-collection-content .faqs summary::after{content:"+";font-size:20px;color:var(--burgundy);line-height:1}
+.ring-collection-content .faqs details[open] summary::after{content:"−"}
+.ring-collection-content .faqs details>div{padding:0 24px 20px 0;font-size:13px;color:var(--muted)}
+.ring-collection-content .faqs details a{color:var(--burgundy);text-decoration:underline;text-underline-offset:3px}
+.ring-collection-content .help{background:var(--burgundy);color:var(--cream);padding:42px;display:flex;align-items:center;justify-content:space-between;gap:36px;margin-bottom:60px}
+.ring-collection-content .help h2{font-size:29px}
+.ring-collection-content .help p{color:var(--cream);opacity:.85;max-width:650px;margin-top:12px;font-size:13px}
+.ring-collection-content .help .btn{border-color:var(--cream);color:var(--cream);white-space:nowrap}
+.ring-collection-content .help .btn:hover{color:var(--burgundy)}
+.ring-collection-content .footer{border-top:1px solid var(--border);padding:30px 0;font-size:12px}
+.ring-collection-content .footer .wrap{display:flex;justify-content:space-between;gap:20px}
+.ring-collection-content .footer nav{display:flex;gap:20px}
+.ring-collection-content .source-note{text-align:center;font-size:11px;padding:18px;color:var(--muted);border-top:1px solid var(--border)}
+.ring-collection-content #design-notes{background:var(--surface);padding:35px 24px;border-bottom:1px solid var(--border)}
+.ring-collection-content #design-notes[hidden]{display:none}
+.ring-collection-content .notes-inner{max-width:950px;margin:auto}
+.ring-collection-content .notes-inner h2{font-size:27px}
+.ring-collection-content .notes-inner p,.ring-collection-content .notes-inner li{font-size:13px}
+.ring-collection-content .notes-inner p{margin-top:14px}
+.ring-collection-content .notes-inner li{margin-bottom:10px}
+.ring-collection-content .notes-inner a{text-decoration:underline;color:var(--burgundy)}
+.ring-collection-content .notes-inner h3{margin-top:25px}
+.ring-collection-content .notes-inner table{border-collapse:collapse;width:100%;font-size:12px;margin-top:18px}
+.ring-collection-content .notes-inner td,.ring-collection-content .notes-inner th{padding:12px;text-align:left;border-bottom:1px solid var(--border);vertical-align:top}
+.ring-collection-content .notes-inner th{font-weight:500}
+.ring-collection-content .empty[hidden],.ring-collection-content .load-row[hidden]{display:none}
+.ring-collection-content .empty{padding:35px;text-align:center;color:var(--muted)}
+@media (max-width:960px){.ring-collection-content .wrap{padding:0 25px}
+.ring-collection-content .nav{gap:20px}
+.ring-collection-content .navlinks{gap:15px}
+.ring-collection-content .navcontact{display:none}
+.ring-collection-content .products{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ring-collection-content .catalogue-top{align-items:flex-start;flex-wrap:wrap}
+.ring-collection-content .benefits,.ring-collection-content .education{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ring-collection-content .faq-layout{gap:35px;grid-template-columns:1fr 1.5fr}
+.ring-collection-content .help{padding:30px}
+.ring-collection-content .comparison{gap:15px}
+.ring-collection-content .compare-card{padding:16px}}
+@media (max-width:640px){.ring-collection-content{scroll-padding-top:80px}
+.ring-collection-content .wrap{padding:0 19px}
+.ring-collection-content .reviewbar{padding:8px 12px;font-size:10px;gap:8px}
+.ring-collection-content .reviewbar button{padding:6px 9px;white-space:nowrap;font-size:11px}
+.ring-collection-content .notice{font-size:10px}
+.ring-collection-content .nav{min-height:77px;gap:20px;justify-content:space-between}
+.ring-collection-content .logo{width:78px;height:60px}
+.ring-collection-content .navlinks{justify-content:flex-end;gap:15px;flex:0}
+.ring-collection-content .navlinks a{font-size:10px}
+.ring-collection-content .navlinks .extra{display:none}
+.ring-collection-content .hero{padding:32px 22px 20px}
+.ring-collection-content h1{font-size:33px}
+.ring-collection-content h2{font-size:28px}
+.ring-collection-content .hero p{font-size:13px;line-height:1.8;margin-top:15px}
+.ring-collection-content .jumplinks{gap:12px 22px;font-size:11px;padding-bottom:24px}
+.ring-collection-content .trust{gap:7px;font-size:11px;align-items:start}
+.ring-collection-content .trust span{font-size:10px;margin-top:4px}
+.ring-collection-content .catalogue{padding-top:23px}
+.ring-collection-content .catalogue-top{gap:17px;margin-bottom:20px}
+.ring-collection-content .filters{gap:6px}
+.ring-collection-content .filters button{padding:8px 12px;font-size:11px;min-height:39px}
+.ring-collection-content .sort{width:100%;justify-content:space-between}
+.ring-collection-content .sort select{min-height:40px}
+.ring-collection-content .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 13px}
+.ring-collection-content .product h3{font-size:12px;margin-top:10px}
+.ring-collection-content .product .price{font-size:12px}
+.ring-collection-content .product .product-review{font-size:10px}
+.ring-collection-content .badge{font-size:8px;top:7px;left:7px;padding:3px 5px}
+.ring-collection-content .section{padding:43px 0}
+.ring-collection-content .section-intro{display:block;margin-bottom:24px}
+.ring-collection-content .section-intro>a{display:inline-block;margin-top:16px}
+.ring-collection-content .section-intro p{font-size:13px}
+.ring-collection-content .comparison,.ring-collection-content .reviews{grid-template-columns:1fr}
+.ring-collection-content .compare-card{display:grid;grid-template-columns:100px 1fr;gap:0 18px;padding:20px}
+.ring-collection-content .compare-card img{height:120px;grid-column:1;grid-row:1/4}
+.ring-collection-content .compare-card h3{margin:0 0 8px;grid-column:2;font-size:23px}
+.ring-collection-content .compare-card p{grid-column:2;font-size:12px;min-height:0}
+.ring-collection-content .compare-card .specs{grid-column:1/3;margin:18px 0}
+.ring-collection-content .compare-card>a{grid-column:1/3}
+.ring-collection-content .accent-note{font-size:12px;padding:16px}
+.ring-collection-content .benefits{gap:28px 20px}
+.ring-collection-content .benefits h3{font-size:14px}
+.ring-collection-content .benefits p{font-size:12px}
+.ring-collection-content .benefit-num{font-size:23px;margin-bottom:10px}
+.ring-collection-content .review blockquote{font-size:22px;margin:15px 0}
+.ring-collection-content .reviews{gap:32px}
+.ring-collection-content .education{gap:28px 20px}
+.ring-collection-content .education h3{font-size:22px}
+.ring-collection-content .education p{font-size:12px}
+.ring-collection-content .faq-layout{grid-template-columns:1fr;gap:24px}
+.ring-collection-content .faqs summary{font-size:13px;padding:18px 0}
+.ring-collection-content .help{display:block;padding:27px;margin-bottom:40px}
+.ring-collection-content .help h2{font-size:26px}
+.ring-collection-content .help .btn{margin-top:23px}
+.ring-collection-content .sizer-strip{font-size:11px;align-items:start;gap:10px;text-align:center;flex-wrap:wrap}
+.ring-collection-content .footer .wrap{display:block}
+.ring-collection-content .footer nav{margin-top:15px;gap:16px;flex-wrap:wrap}
+.ring-collection-content .notes-inner table{font-size:11px}
+.ring-collection-content .notes-inner td,.ring-collection-content .notes-inner th{padding:8px}
+.ring-collection-content .source-note{font-size:10px}}
+@media (prefers-reduced-motion:reduce){.ring-collection-content{scroll-behavior:auto}
+.ring-collection-content .product-photo img{transition:none}}
+@media (max-width:640px){.ring-collection-content .hero{padding-top:24px;padding-bottom:12px}
+.ring-collection-content .jumplinks{padding-bottom:18px}
+.ring-collection-content .trust{padding:14px 0}
+.ring-collection-content .catalogue{padding-top:20px}
+.ring-collection-content .catalogue-top{gap:13px;margin-bottom:16px}}
+.ring-collection-content .trust a{text-decoration:underline;text-underline-offset:3px}
+.ring-collection-content .compare-card{display:flex;flex-direction:column}
+.ring-collection-content .compare-card .design-desc{min-height:66px}
+.ring-collection-content .compare-card .specs{margin:18px 0 0}
+.ring-collection-content .compare-card .choice{min-height:0;padding:16px 0;margin:0;font-size:13px}
+.ring-collection-content .choice strong{display:block;color:var(--burgundy);font-size:11px;font-weight:500;margin-bottom:5px}
+.ring-collection-content .compare-card>.textlink{margin-top:auto}
+.ring-collection-content .comparison-note{font-size:11px;margin-top:15px;max-width:800px}
+.ring-collection-content .accent-note h3{font-size:16px;margin-bottom:7px;font-weight:500}
+.ring-collection-content .accent-note p{font-size:13px}
+.ring-collection-content .range-note,.ring-collection-content .promise-note{font-size:13px;margin-top:22px;max-width:920px}
+.ring-collection-content .review{padding-top:17px}
+.ring-collection-content .review blockquote{font-family:"DM Sans",sans-serif;font-size:15px;line-height:1.75;margin:14px 0}
+.ring-collection-content .review a{margin-top:16px}
+.ring-collection-content .education{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ring-collection-content .education a{padding-top:20px}
+.ring-collection-content .section-intro p{max-width:700px}
+@media (max-width:960px){.ring-collection-content .comparison{gap:15px}
+.ring-collection-content .compare-card .design-desc{min-height:85px}
+.ring-collection-content .specs div{gap:10px}
+.ring-collection-content .specs dt{flex:0 0 44%}}
+@media (max-width:640px){.ring-collection-content .compare-card{display:grid;grid-template-columns:92px minmax(0,1fr);gap:0 16px}
+.ring-collection-content .compare-card img{grid-column:1;grid-row:1/3;height:115px}
+.ring-collection-content .compare-card h3{grid-column:2;align-self:end;margin-bottom:8px}
+.ring-collection-content .compare-card .design-desc{grid-column:2;min-height:0}
+.ring-collection-content .compare-card .specs{grid-column:1/-1;margin:18px 0 0}
+.ring-collection-content .compare-card .choice{grid-column:1/-1;padding:15px 0}
+.ring-collection-content .compare-card>.textlink{grid-column:1/-1}
+.ring-collection-content .comparison-note{font-size:10px}
+.ring-collection-content .reviews{gap:25px}
+.ring-collection-content .review blockquote{font-size:14px}
+.ring-collection-content .education{grid-template-columns:1fr;gap:25px}
+.ring-collection-content .education a{padding-top:16px}
+.ring-collection-content .education h3{font-size:24px}
+.ring-collection-content .trust{font-size:10px;gap:8px}
+.ring-collection-content .trust span{font-size:10px}
+.ring-collection-content .accent-note h3{font-size:15px}
+.ring-collection-content .range-note,.ring-collection-content .promise-note{font-size:12px}}
+.ring-collection-content .reviews-section{padding:40px 0}
+.ring-collection-content .reviews-section .section-intro{margin-bottom:20px}
+.ring-collection-content .reviews-section .section-intro p{margin-top:10px;font-size:13px}
+.ring-collection-content .reviews.review-carousel-track{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;overscroll-behavior-x:contain;padding:2px 0 8px;align-items:stretch}
+.ring-collection-content .review-carousel-track::-webkit-scrollbar{display:none}
+.ring-collection-content .reviews.review-carousel-track>.review{flex:0 0 calc((100% - 24px)/2);min-width:0;scroll-snap-align:start;border:1px solid var(--border);border-top:2px solid var(--gold);background:var(--cream);padding:18px 20px;display:flex;flex-direction:column}
+.ring-collection-content .review-carousel-track .review blockquote{font-size:15px;line-height:1.65;margin:12px 0;flex:1}
+.ring-collection-content .review-carousel-track .review a{margin-top:12px;font-size:11px}
+.ring-collection-content .review-carousel-track .review a img{width:38px;height:38px}
+.ring-collection-content .review-carousel-track .review .date{display:inline;margin-left:10px;font-size:10px}
+.ring-collection-content .review-controls{display:flex;align-items:center;justify-content:flex-end;gap:9px;margin-top:12px}
+.ring-collection-content .review-status{font-size:11px;color:var(--muted);margin-right:7px;min-width:56px;text-align:right}
+.ring-collection-content .review-nav-button{height:36px;width:36px;display:grid;place-items:center;border:1px solid var(--border);border-radius:50%;background:var(--surface);color:var(--burgundy);font-size:19px;line-height:1;padding:0}
+.ring-collection-content .review-nav-button:hover:not(:disabled){border-color:var(--burgundy);background:var(--cream)}
+.ring-collection-content .review-nav-button:disabled{opacity:.35;cursor:default}
+.ring-collection-content .review-toggle{height:36px;border:1px solid var(--border);border-radius:20px;background:var(--surface);color:var(--burgundy);padding:0 15px;font:inherit;font-size:11px;cursor:pointer}
+.ring-collection-content .review-toggle:hover{border-color:var(--burgundy);background:var(--cream)}
+.ring-collection-content .review-toggle:focus-visible,.ring-collection-content .review-nav-button:focus-visible,.ring-collection-content .review-carousel-track:focus-visible{outline:2px solid var(--burgundy);outline-offset:4px}
+@media (max-width:640px){.ring-collection-content .reviews-section{padding:32px 0}
+.ring-collection-content .reviews.review-carousel-track>.review{flex-basis:100%;padding:17px 18px}
+.ring-collection-content .review-carousel-track .review blockquote{font-size:14px}
+.ring-collection-content .review-carousel-track .review .date{display:block;margin-left:0}
+.ring-collection-content .review-controls{margin-top:10px}
+.ring-collection-content .review-carousel-track .review a img{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.ring-collection-content .reviews.review-carousel-track{scroll-behavior:auto}}
+.ring-collection-content .range-ending{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:28px;padding:28px 32px;background:var(--burgundy);color:var(--surface);border-top:2px solid var(--gold)}
+.ring-collection-content .range-ending>div{max-width:650px}
+.ring-collection-content .range-ending h3{font-family:"Playfair Display",Georgia,serif;font-size:27px;line-height:1.3}
+.ring-collection-content .range-ending p{color:rgb(255 252 248 / .88);font-size:13px;line-height:1.7;margin-top:9px}
+.ring-collection-content .range-ending-button{display:inline-flex;justify-content:center;align-items:center;gap:20px;flex-shrink:0;min-height:48px;padding:12px 22px;border:1px solid var(--surface);border-radius:3px;background:var(--surface);color:var(--burgundy);font-size:12px;font-weight:500;white-space:nowrap}
+.ring-collection-content .range-ending-button span{font-size:19px;line-height:1}
+.ring-collection-content .range-ending-button:hover{background:var(--cream);text-decoration:none}
+.ring-collection-content .range-ending-button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+@media (max-width:640px){.ring-collection-content .range-ending{display:block;text-align:center;padding:25px 22px;margin-top:24px}
+.ring-collection-content .range-ending h3{font-size:25px}
+.ring-collection-content .range-ending p{font-size:12px;margin-top:10px}
+.ring-collection-content .range-ending-button{margin-top:21px;width:100%;max-width:280px}}
+.ring-collection-content .buying-intro{max-width:980px}
+.ring-collection-content .buying-intro p{font-size:14px;line-height:1.8;margin-top:18px}
+.ring-collection-content .style-guide-heading{font:400 25px/1.3 "Playfair Display",Georgia,serif;margin:30px 0 17px}
+.ring-collection-content .style-guide-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:13px;line-height:1.7}
+.ring-collection-content .style-guide-table th,.ring-collection-content .style-guide-table td{text-align:left;vertical-align:top;padding:17px 20px;border-bottom:1px solid var(--border);overflow-wrap:break-word}
+.ring-collection-content .style-guide-table thead{background:var(--surface)}
+.ring-collection-content .style-guide-table thead th{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:500;color:var(--muted);border-top:1px solid var(--border)}
+.ring-collection-content .style-guide-table th:first-child{width:23%}
+.ring-collection-content .style-guide-table th:nth-child(2){width:33%}
+.ring-collection-content .style-guide-table tbody th{font-weight:500;color:var(--burgundy)}
+.ring-collection-content .style-guide-table td{color:var(--muted)}
+.ring-collection-content .style-guide-table a{display:inline-block;color:var(--burgundy);text-decoration:underline;text-underline-offset:4px;padding:2px 0}
+.ring-collection-content .style-link-separator{white-space:pre;color:var(--muted)}
+.ring-collection-content .promise-advice{margin-top:28px;padding:19px 24px;border-left:2px solid var(--gold);background:var(--surface)}
+.ring-collection-content .promise-advice h3{font:400 22px/1.35 "Playfair Display",Georgia,serif}
+.ring-collection-content .promise-advice p{font-size:13px;line-height:1.8;margin-top:10px;max-width:980px}
+@media (max-width:640px){.ring-collection-content .buying-intro p{font-size:13px;margin-top:15px}
+.ring-collection-content .style-guide-heading{font-size:24px;margin-top:26px}
+.ring-collection-content .style-guide-table,.ring-collection-content .style-guide-table tbody{display:block}
+.ring-collection-content .style-guide-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ring-collection-content .style-guide-table tbody tr{display:block;padding:17px 18px;background:var(--surface);border:1px solid var(--border);margin-bottom:12px}
+.ring-collection-content .style-guide-table tbody th,.ring-collection-content .style-guide-table tbody td{display:block;width:100%;border:0;padding:0}
+.ring-collection-content .style-guide-table tbody th:first-child{width:100%}
+.ring-collection-content .style-guide-table tbody th{font-size:16px;margin-bottom:10px}
+.ring-collection-content .style-guide-table tbody td{font-size:12px;margin-top:10px}
+.ring-collection-content .style-guide-table td::before{content:attr(data-label);display:block;font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.ring-collection-content .promise-advice{padding:18px 19px;margin-top:23px}
+.ring-collection-content .promise-advice h3{font-size:21px}
+.ring-collection-content .promise-advice p{font-size:12px}}
+.ring-collection-content .compare-card .specs{margin:16px 0 14px}
+.ring-collection-content .promise-advice .promise-guide-link{display:inline-block;margin-top:9px;min-height:24px;padding:2px 0;font-size:12px}
+.ring-collection-content #education .section-intro{margin-bottom:18px}
+.ring-collection-content .education.guide-list{display:block}
+.ring-collection-content .education.guide-list>a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:16px 0;border-top:1px solid var(--border)}
+.ring-collection-content .education.guide-list>a:last-child{border-bottom:1px solid var(--border)}
+.ring-collection-content .education.guide-list h3{font:400 22px/1.35 "Playfair Display",Georgia,serif;margin:0}
+.ring-collection-content .education.guide-list p{font-size:12px;line-height:1.6;margin-top:4px}
+.ring-collection-content .education.guide-list .guide-arrow{color:var(--burgundy);font-size:23px;line-height:1}
+.ring-collection-content .education.guide-list>a:hover{text-decoration:none}
+.ring-collection-content .education.guide-list>a:hover h3{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){.ring-collection-content .style-guide-table tbody tr{padding:12px 16px;margin-bottom:10px}
+.ring-collection-content .style-guide-table tbody th{font-size:15px;margin-bottom:4px}
+.ring-collection-content .style-guide-table tbody td{margin-top:4px}
+.ring-collection-content .style-guide-table td::before{content:none}
+.ring-collection-content .style-guide-table a{min-height:24px;padding:2px 0}
+.ring-collection-content .compare-card .specs{margin:14px 0 12px}
+.ring-collection-content .education.guide-list>a{padding:14px 0;gap:14px}
+.ring-collection-content .education.guide-list h3{font-size:20px}
+.ring-collection-content .education.guide-list p{font-size:12px;margin-top:3px}
+.ring-collection-content #education .section-intro{margin-bottom:16px}}
+.ring-collection-content{font:400 15px/1.65 var(--font-sans),sans-serif;display:flow-root;scroll-padding-top:0}.ring-collection-content h2,.ring-collection-content h3{scroll-margin-top:140px}.ring-collection-content .ring-html-fragment{display:contents}.ring-collection-content .review blockquote{quotes:none}

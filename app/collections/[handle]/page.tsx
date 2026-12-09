@@ -13,6 +13,7 @@ import {
   CollectionFlagshipEducation,
 } from '@/components/collection-flagship';
 import InstagramFeed from '@/components/instagram-feed';
+import RingCollectionContent, { hasRingCollectionContent } from '@/components/ring-collection-content';
 
 export const revalidate = 60;
 
@@ -71,6 +72,7 @@ export default async function CollectionPage({
 
   const products = collection.products.edges.map((e) => e.node);
   const ratings = await getAllRatings().catch(() => ({}));
+  const structuredRingContent = handle === 'moissanite-rings' && hasRingCollectionContent(collection.descriptionHtml);
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -127,6 +129,10 @@ export default async function CollectionPage({
         />
       </div>
 
+      {structuredRingContent ? (
+        <RingCollectionContent html={collection.descriptionHtml || ''} products={products} ratings={ratings} />
+      ) : (
+        <>
       <div className="below-fold-defer border-t border-charcoal/8 bg-cream py-14 md:py-16">
         <CollectionFlagshipEducation panels={getCollectionEducationPanels(handle)} />
       </div>
@@ -145,6 +151,8 @@ export default async function CollectionPage({
       )}
 
       <InstagramFeed />
+        </>
+      )}
     </main>
   );
 }

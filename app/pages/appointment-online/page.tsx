@@ -58,6 +58,14 @@ export default function AppointmentPage() {
         </section>
       </div>
 
+      <p className="text-sm font-light leading-relaxed text-charcoal/65 mb-6">
+        Planning to meet in person? Read about{' '}
+        <Link href="/pages/miozuki-in-auckland-northshore" className="text-burgundy underline underline-offset-2">
+          visiting Miozuki in Auckland
+        </Link>{' '}
+        before arranging your appointment.
+      </p>
+
       <p className="text-xs leading-relaxed text-charcoal/65 mb-8">
         Both appointments are free. Miozuki is an online jewellery brand. In-person meetings
         are by appointment; we don&apos;t have a walk-in store.

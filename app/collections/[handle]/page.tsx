@@ -16,6 +16,8 @@ import InstagramFeed from '@/components/instagram-feed';
 import RingCollectionContent, { hasRingCollectionContent } from '@/components/ring-collection-content';
 
 export const revalidate = 60;
+// Render prices for the selected shopper country, never another shopper's page.
+export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
   const collections = await getCollections(50).catch(() => []);

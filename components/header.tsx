@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { MiozukiBrandLogo } from './miozuki-brand-logo';
 import { useCart } from './cart-provider';
 import CartDrawer from './cart-drawer';
+import CountrySelector from './country-selector';
 
 const NAV = [
   {
@@ -136,7 +137,7 @@ export default function Header() {
           </div>
 
           {/* Desktop nav */}
-          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-8 md:flex">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-4 lg:gap-8 md:flex">
             {NAV.map((navItem) => (
               <div
                 key={navItem.label}
@@ -184,6 +185,8 @@ export default function Header() {
               </div>
             ))}
           </nav>
+
+          <CountrySelector />
 
           {/* Cart */}
           <button

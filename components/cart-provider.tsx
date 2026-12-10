@@ -97,10 +97,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   );
 
   const prepareCheckout = useCallback(async () => {
+    // Country synchronisation must succeed before leaving for checkout.
+    // Attribution remains best-effort after the cart itself is confirmed.
+    const current = cartId ? await getCart(cartId) : null;
+    if (!current) throw new Error('Your cart could not be confirmed. Please reopen it and try again.');
+    setCheckoutUrl(current.checkoutUrl);
     const confirmed = cartId ? await persistCartAttribution(cartId) : undefined;
     if (confirmed) setCheckoutUrl(confirmed.checkoutUrl);
-    return confirmed?.checkoutUrl ?? checkoutUrl;
-  }, [cartId, checkoutUrl]);
+    return confirmed?.checkoutUrl ?? current.checkoutUrl;
+  }, [cartId]);
 
   useEffect(() => subscribeToPrivacy(() => {
     if (cartId) void persistCartAttribution(cartId);

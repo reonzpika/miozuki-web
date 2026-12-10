@@ -4,7 +4,7 @@
 // CLAUDE.md "GraphQL codegen" section. Keep each query a self-contained string.
 
 export const GET_PRODUCTS = /* GraphQL */ `
-  query GetProducts($first: Int!) {
+  query GetProducts($first: Int!, $country: CountryCode!) @inContext(country: $country) {
     products(first: $first) {
       edges {
         node {
@@ -32,7 +32,7 @@ export const GET_PRODUCTS = /* GraphQL */ `
 `;
 
 export const GET_PRODUCT_BY_HANDLE = /* GraphQL */ `
-  query GetProductByHandle($handle: String!, $variantLimit: Int = 50) {
+  query GetProductByHandle($handle: String!, $variantLimit: Int = 50, $country: CountryCode!) @inContext(country: $country) {
     productByHandle(handle: $handle) {
       id
       handle
@@ -143,7 +143,7 @@ export const GET_ARTICLE_BY_HANDLE = /* GraphQL */ `
 `;
 
 export const GET_COLLECTION_BY_HANDLE = /* GraphQL */ `
-  query GetCollectionByHandle($handle: String!, $productsFirst: Int!, $after: String) {
+  query GetCollectionByHandle($handle: String!, $productsFirst: Int!, $after: String, $country: CountryCode!) @inContext(country: $country) {
     collectionByHandle(handle: $handle) {
       id
       handle

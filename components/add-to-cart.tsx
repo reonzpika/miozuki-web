@@ -17,6 +17,7 @@ import SalePriceDisplay from '@/components/sale-price-display';
 function formatPrice(amount: string, currencyCode: string) {
   return new Intl.NumberFormat('en-NZ', {
     style: 'currency',
+    currencyDisplay: 'code',
     currency: currencyCode,
   }).format(parseFloat(amount));
 }

@@ -1,3 +1,4 @@
+import { getShopperCountry } from './shopper-country';
 import type { Article, Collection, Product, ProductSummary, ShopifyResponse } from './types';
 import {
   GET_COLLECTIONS,
@@ -30,6 +31,11 @@ async function shopifyFetch<T>(
 ): Promise<T | null> {
   const cfg = getStorefrontCredentials();
   if (!cfg) return null;
+
+  // Country is part of the POST body and therefore the fetch cache key.
+  if ([GET_PRODUCTS, GET_PRODUCT_BY_HANDLE, GET_COLLECTION_BY_HANDLE].includes(query)) {
+    variables = { ...variables, country: await getShopperCountry() };
+  }
 
   const handle =
     typeof variables?.handle === 'string' ? variables.handle : undefined;
@@ -252,7 +258,7 @@ export async function getArticleByHandle(
 ): Promise<Article | null> {
   const data = await shopifyFetch<{
     blog: { articleByHandle: Article | null } | null;
-  }>(GET_ARTICLE_BY_HANDLE, { blogHandle, articleHandle }, 86400);
+  }>(GET_ARTICLE_BY_HANDLE, { blogHandle, articleHandle }, 60);
   if (!data) return null;
   return data.blog?.articleByHandle ?? null;
 }

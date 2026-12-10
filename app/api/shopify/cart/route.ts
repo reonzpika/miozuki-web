@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getShopperCountry } from '@/lib/shopify/shopper-country';
 import { getStorefrontCredentials } from '@/lib/shopify/credentials';
 import {
   storefrontCreateCart,
   storefrontAddCartLines,
-  storefrontGetCart,
+  storefrontEnsureCartCountry,
   storefrontRemoveCartLines,
   storefrontUpdateCartAttributes,
   type CartAttribute,
@@ -67,6 +68,7 @@ export async function POST(req: NextRequest) {
   }
 
   try {
+    const country = await getShopperCountry();
     switch (op) {
       case 'create': {
         const { variantId, quantity = 1, attributes } = payload as {
@@ -83,7 +85,7 @@ export async function POST(req: NextRequest) {
         }
         const attrs =
           attributes !== undefined && isCartAttributeArray(attributes) ? attributes : undefined;
-        const cart = await storefrontCreateCart(credentials, variantId, parsedQty.value, attrs);
+        const cart = await storefrontCreateCart(credentials, variantId, parsedQty.value, attrs, country);
         return NextResponse.json({ cart });
       }
       case 'addLines': {
@@ -105,6 +107,7 @@ export async function POST(req: NextRequest) {
         }
         const attrs =
           attributes !== undefined && isCartAttributeArray(attributes) ? attributes : undefined;
+        await storefrontEnsureCartCountry(credentials, cartId, country);
         const cart = await storefrontAddCartLines(
           credentials,
           cartId,
@@ -122,6 +125,7 @@ export async function POST(req: NextRequest) {
         if (!isCartAttributeArray(attributes)) {
           return NextResponse.json({ error: 'Missing or invalid attributes.' }, { status: 400 });
         }
+        await storefrontEnsureCartCountry(credentials, cartId, country);
         const cart = await storefrontUpdateCartAttributes(credentials, cartId, attributes);
         return NextResponse.json({ cart });
       }
@@ -130,7 +134,7 @@ export async function POST(req: NextRequest) {
         if (typeof cartId !== 'string' || !cartId) {
           return NextResponse.json({ error: 'Missing cartId.' }, { status: 400 });
         }
-        const cart = await storefrontGetCart(credentials, cartId);
+        const cart = await storefrontEnsureCartCountry(credentials, cartId, country);
         return NextResponse.json({ cart });
       }
       case 'removeLines': {
@@ -151,6 +155,7 @@ export async function POST(req: NextRequest) {
             { status: 400 },
           );
         }
+        await storefrontEnsureCartCountry(credentials, cartId, country);
         const cart = await storefrontRemoveCartLines(credentials, cartId, lineIds);
         return NextResponse.json({ cart });
       }

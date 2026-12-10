@@ -22,6 +22,8 @@ import { metaDescription } from '@/lib/meta-description';
 import JsonLd from '@/components/json-ld';
 
 export const revalidate = 60;
+// Render prices for the selected shopper country, never another shopper's page.
+export const dynamic = 'force-dynamic';
 
 function isRingProduct(
   title: string,

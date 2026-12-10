@@ -3,6 +3,7 @@ import type { Money } from '@/lib/shopify';
 function formatPrice(amount: string, currencyCode: string) {
   return new Intl.NumberFormat('en-NZ', {
     style: 'currency',
+    currencyDisplay: 'code',
     currency: currencyCode,
   }).format(parseFloat(amount));
 }

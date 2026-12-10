@@ -1,3 +1,4 @@
+import type { ShopperCountry } from '@/lib/shopper-country';
 import type { ShopifyResponse } from './types';
 import type { StorefrontCredentials } from './credentials';
 
@@ -30,6 +31,7 @@ export interface CartLine {
 export interface Cart {
   id: string;
   checkoutUrl: string;
+  buyerIdentity: { countryCode: string | null };
   attributes?: CartAttribute[];
   totalQuantity: number;
   lines: { edges: { node: CartLine }[] };
@@ -48,11 +50,12 @@ type ShopifyUserError = { field?: string[] | null; message: string };
 // graphql-codegen, which validates every field against the 2026-04 schema.
 
 const CREATE_CART = /* GraphQL */ `
-  mutation CartCreate($lines: [CartLineInput!]) {
-    cartCreate(input: { lines: $lines }) {
+  mutation CartCreate($lines: [CartLineInput!], $country: CountryCode!) {
+    cartCreate(input: { lines: $lines, buyerIdentity: { countryCode: $country } }) {
       cart {
         id
         checkoutUrl
+        buyerIdentity { countryCode }
         attributes { key value }
         totalQuantity
         lines(first: 100) {
@@ -93,6 +96,7 @@ const ADD_CART_LINES = /* GraphQL */ `
       cart {
         id
         checkoutUrl
+        buyerIdentity { countryCode }
         attributes { key value }
         totalQuantity
         lines(first: 100) {
@@ -133,6 +137,7 @@ const REMOVE_CART_LINES = /* GraphQL */ `
       cart {
         id
         checkoutUrl
+        buyerIdentity { countryCode }
         attributes { key value }
         totalQuantity
         lines(first: 100) {
@@ -173,6 +178,7 @@ const UPDATE_CART_ATTRIBUTES = /* GraphQL */ `
       cart {
         id
         checkoutUrl
+        buyerIdentity { countryCode }
         attributes { key value }
         totalQuantity
         lines(first: 100) {
@@ -212,6 +218,7 @@ const GET_CART = /* GraphQL */ `
     cart(id: $cartId) {
       id
       checkoutUrl
+      buyerIdentity { countryCode }
       attributes { key value }
       totalQuantity
       lines(first: 100) {
@@ -240,6 +247,47 @@ const GET_CART = /* GraphQL */ `
         totalAmount { amount currencyCode }
         subtotalAmount { amount currencyCode }
       }
+    }
+  }
+`;
+
+const UPDATE_CART_COUNTRY = /* GraphQL */ `
+  mutation CartCountryUpdate($cartId: ID!, $country: CountryCode!) {
+    cartBuyerIdentityUpdate(cartId: $cartId, buyerIdentity: { countryCode: $country }) {
+      cart {
+      id
+      checkoutUrl
+      buyerIdentity { countryCode }
+      attributes { key value }
+      totalQuantity
+      lines(first: 100) {
+        edges {
+          node {
+            id
+            quantity
+            merchandise {
+              ... on ProductVariant {
+                id
+                title
+                price { amount currencyCode }
+                compareAtPrice { amount currencyCode }
+                product {
+                  id
+                  title
+                  handle
+                  featuredImage { url altText width height }
+                }
+              }
+            }
+          }
+        }
+      }
+      cost {
+        totalAmount { amount currencyCode }
+        subtotalAmount { amount currencyCode }
+      }
+      }
+      userErrors { field message }
     }
   }
 `;
@@ -306,13 +354,14 @@ export async function storefrontCreateCart(
   credentials: StorefrontCredentials,
   variantId: string,
   quantity = 1,
-  attributes?: CartAttribute[]
+  attributes: CartAttribute[] | undefined,
+  country: ShopperCountry,
 ): Promise<Cart> {
   const line: Record<string, unknown> = { merchandiseId: variantId, quantity };
   if (attributes?.length) line.attributes = attributes;
   const data = await storefrontRequest<{
     cartCreate: { cart: Cart | null; userErrors: ShopifyUserError[] };
-  }>(credentials, CREATE_CART, { lines: [line] });
+  }>(credentials, CREATE_CART, { lines: [line], country });
 
   const { cart, userErrors } = data.cartCreate;
   if (userErrors?.length) throwOnUserErrors(userErrors, "Cart mutation failed");
@@ -381,4 +430,21 @@ export async function storefrontGetCart(
     cartId,
   });
   return data.cart ? finalizeCheckoutUrl(data.cart) : null;
+}
+
+/** Synchronise old carts as well as new ones, without replacing items or attribution. */
+export async function storefrontEnsureCartCountry(
+  credentials: StorefrontCredentials,
+  cartId: string,
+  country: ShopperCountry,
+): Promise<Cart | null> {
+  const current = await storefrontGetCart(credentials, cartId);
+  if (!current || current.buyerIdentity.countryCode === country) return current;
+  const data = await storefrontRequest<{
+    cartBuyerIdentityUpdate: { cart: Cart | null; userErrors: ShopifyUserError[] };
+  }>(credentials, UPDATE_CART_COUNTRY, { cartId, country });
+  const { cart, userErrors } = data.cartBuyerIdentityUpdate;
+  if (userErrors?.length) throwOnUserErrors(userErrors, 'Could not update cart country');
+  if (!cart || cart.buyerIdentity.countryCode !== country) throw new Error('Cart country was not confirmed');
+  return finalizeCheckoutUrl(cart);
 }

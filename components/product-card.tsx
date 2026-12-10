@@ -18,6 +18,7 @@ import StarRating from './star-rating';
 function formatPrice(amount: string, currencyCode: string): string {
   return new Intl.NumberFormat('en-NZ', {
     style: 'currency',
+    currencyDisplay: 'code',
     currency: currencyCode,
   }).format(parseFloat(amount));
 }

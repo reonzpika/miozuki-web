@@ -13,6 +13,7 @@ import { useAnalyticsPermission } from '@/lib/tracking-privacy';
 function formatPrice(amount: string, currencyCode: string) {
   return new Intl.NumberFormat('en-NZ', {
     style: 'currency',
+    currencyDisplay: 'code',
     currency: currencyCode,
   }).format(parseFloat(amount));
 }
@@ -31,6 +32,7 @@ export default function CartDrawer({
   const [cart, setCart] = useState<Cart | null>(null);
   const [removing, setRemoving] = useState<string | null>(null);
   const [acknowledgedTerms, setAcknowledgedTerms] = useState(false);
+  const [checkoutError, setCheckoutError] = useState<string | null>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (!open) { viewedCart.current = null; return; }
@@ -212,12 +214,15 @@ export default function CartDrawer({
                 event.preventDefault();
                 if (checkoutPending.current) return;
                 checkoutPending.current = true;
-                let destination = checkoutUrl;
+                setCheckoutError(null);
                 try {
                   try { if (cart) trackBeginCheckout(cart); } catch { /* Telemetry cannot block checkout. */ }
-                  destination = await prepareCheckout() ?? checkoutUrl;
-                } finally {
+                  const destination = await prepareCheckout();
+                  if (!destination) throw new Error('Checkout could not be confirmed.');
                   window.location.assign(destination);
+                } catch {
+                  setCheckoutError('We could not confirm your cart. Please reopen it and try again.');
+                } finally {
                   checkoutPending.current = false;
                 }
               }}
@@ -225,6 +230,7 @@ export default function CartDrawer({
             >
               Checkout
             </a>
+            {checkoutError && <p role="alert" className="text-xs text-burgundy">{checkoutError}</p>}
             <p className="text-xs text-charcoal/65">
               Shipping and taxes calculated at checkout. We ship to NZ and
               Australia; AU orders are charged in AUD at checkout.

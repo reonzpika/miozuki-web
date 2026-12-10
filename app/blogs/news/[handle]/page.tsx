@@ -6,7 +6,8 @@ import { getBlogArticles, getArticleByHandle, getStorefrontBlogHandle } from '@/
 import { cleanDescriptionHtml } from '@/lib/description-html';
 import { formatNzDate } from '@/lib/format-date';
 
-export const revalidate = 86400;
+// Keep approved Shopify article corrections fresh on the public site.
+export const revalidate = 60;
 
 export async function generateStaticParams() {
   let articles;

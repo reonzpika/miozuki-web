@@ -11,6 +11,11 @@ const TRUST_PILLS = [
 ] as const;
 
 const COLLECTION_TRUST_PILLS: Record<string, readonly { key: string; label: string; featured: boolean }[]> = {
+  'moissanite-earrings': [
+    { key: 'material', label: 'S925 sterling silver', featured: true },
+    { key: 'styles', label: 'Studs, hoops & drops', featured: true },
+    { key: 'nz', label: 'NZ-based brand', featured: true },
+  ],
   'pearl-necklace-nz': [
     { key: 'material', label: 'Freshwater pearls', featured: true },
     { key: 'finish', label: 'Gift-ready packaging', featured: true },

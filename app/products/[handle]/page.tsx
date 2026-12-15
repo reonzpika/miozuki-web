@@ -284,6 +284,10 @@ export default async function ProductPage({
       { '@type': 'ListItem', position: 3, name: product.title },
     ],
   };
+  const isMoissaniteRing =
+    /\brings?\b/i.test(product.title) &&
+    /\bmoissanite\b/i.test(product.title) &&
+    !/\bpearls?\b/i.test(product.title);
 
   return (
     <main className="mx-auto w-full max-w-7xl px-6 py-10 md:px-10">
@@ -327,6 +331,29 @@ export default async function ProductPage({
               <p className="mb-2 text-xs uppercase tracking-widest text-charcoal/65">
                 {product.productType}
               </p>
+            )}
+            {isMoissaniteRing && (
+              <Link
+                href="/collections/moissanite-rings"
+                className="mb-1.5 inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-burgundy transition-colors hover:text-charcoal focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy first:-mt-6 md:first:-mt-2.5"
+              >
+                <svg
+                  aria-hidden="true"
+                  width="17"
+                  height="17"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M20 12H4m6-6-6 6 6 6" />
+                </svg>
+                <span className="underline decoration-burgundy/50 underline-offset-4">
+                  View all moissanite rings
+                </span>
+              </Link>
             )}
             <h1 className="mb-3 font-serif text-3xl leading-tight text-charcoal md:text-4xl">
               {product.title}
@@ -377,13 +404,7 @@ export default async function ProductPage({
       </div>
 
       <div className="mt-12 space-y-10">
-        <PdpQuickLinksRow
-          isMoissaniteRing={
-            /\brings?\b/i.test(product.title) &&
-            /\bmoissanite\b/i.test(product.title) &&
-            !/\bpearls?\b/i.test(product.title)
-          }
-        />
+        <PdpQuickLinksRow isMoissaniteRing={isMoissaniteRing} />
 
         <PdpCustomEnquiry />
 

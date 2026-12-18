@@ -158,6 +158,16 @@ export default function SizeGuidePage() {
             </li>
           </ul>
         </div>
+
+        <p>
+          Once you know your size, explore our{' '}
+          <Link
+            href="/collections/moissanite-rings"
+            className="text-burgundy underline underline-offset-4 hover:text-burgundy/70 transition-colors"
+          >
+            moissanite rings
+          </Link>.
+        </p>
       </div>
     </main>
   );
